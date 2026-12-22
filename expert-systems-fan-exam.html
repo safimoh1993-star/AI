@@ -270,8 +270,11 @@ body.pdf .sheet{width:794px;border-radius:0;box-shadow:none;margin:0;padding:30p
         await dl.save({filename:fname,data:blob});
         say('تم تجهيز الملف ✓ ارفعيه الآن في المنصة.');
       } else {
-        alt.href=URL.createObjectURL(blob);alt.hidden=false;
-        say('الملف جاهز. افتحيه ثم احفظيه، أو احفظي الصفحات كصور من الأسفل.');
+        alt.href=URL.createObjectURL(blob);alt.download=fname;alt.hidden=false;
+        var started=true;
+        try{alt.click();}catch(e2){started=false;}
+        say(started?'تم تجهيز الملف ✓ وبدأ التحميل. إن لم يبدأ فاضغطي الرابط أدناه، أو احفظي الصفحات كصور.':'الملف جاهز، اضغطي الرابط أدناه لتحميله.');
+        alt.textContent='تحميل الملف PDF';
         showPages();
       }
     }catch(err){
